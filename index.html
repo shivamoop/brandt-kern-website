@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brandt &amp; Kern — Precision Medical Devices &amp; Clinical Robotics</title>
+  <meta name="description" content="Brandt &amp; Kern is a B2B medical devices and clinical systems manufacturer delivering Novasil silicone implants, Aurasil tissue expanders, LeukoSafe leukocyte filters, and Adaptive Cybernetics neuro-rehabilitation robotics." />
+  <link rel="icon" type="image/png" href="assets/logos/bk-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Clinical Compliance Strip -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>ISO 13485:2016 Quality Management &bull; B2B Hospital, Surgical &amp; Institutional Supply</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="#quality">Regulatory &amp; UDI</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <a href="#contact">Global Procurement Desk</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo-link" aria-label="Brandt & Kern Home">
+        <img src="assets/logos/bk-logo-primary.png" alt="Brandt & Kern" class="brand-logo" />
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#portfolio">Products</a>
+        <a href="#explorer">Clinical Explorer</a>
+        <a href="#quality">Quality Systems</a>
+        <a href="#about">Company</a>
+        <a href="#contact">Procurement</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="rfq-pill-btn" id="rfqCounterBtn" title="View selected products for inquiry">
+          <span>Inquiry List</span>
+          <span class="rfq-badge" id="rfqBadge">0</span>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm">Request Dossier</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#portfolio">Products</a>
+      <a href="#explorer">Clinical Explorer</a>
+      <a href="#quality">Quality Systems</a>
+      <a href="#about">Company</a>
+      <a href="#contact" class="btn btn-primary">Request Technical Dossier</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-pattern-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-bar"></span>
+            <span>B2B MEDICAL DEVICES &amp; CLINICAL SYSTEMS</span>
+          </div>
+          <h1>PRECISION ENGINEERING FOR MODERN CLINICAL CARE.</h1>
+          <p class="hero-lead">
+            Brandt &amp; Kern designs and manufactures specialized medical devices, implantable biomaterials, transfusion filtration systems, and AI-assisted neuro-rehabilitation robotics for surgeons, hospitals, and healthcare institutions worldwide.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#portfolio" class="btn btn-primary btn-lg">Explore Product Portfolio</a>
+            <a href="#explorer" class="btn btn-outline btn-lg">Clinical Spec Explorer</a>
+          </div>
+
+          <div class="hero-division-pills" aria-label="Product divisions">
+            <a href="#product-novasil" class="division-pill">
+              <span class="pill-dot"></span>Novasil &mdash; Silicone Implants
+            </a>
+            <a href="#product-aurasil" class="division-pill">
+              <span class="pill-dot"></span>Aurasil &mdash; Tissue Expander
+            </a>
+            <a href="#product-leukosafe" class="division-pill">
+              <span class="pill-dot"></span>LeukoSafe &mdash; Leukocyte Filter
+            </a>
+            <a href="#product-adaptive" class="division-pill">
+              <span class="pill-dot"></span>Adaptive Cybernetics &mdash; Robotics
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-frame">
+            <img src="assets/images/hero-medtech.jpg" alt="Brandt & Kern medical engineering and robotics cleanroom laboratory" class="hero-img" />
+            <div class="hero-floating-card">
+              <div class="floating-card-head">
+                <img src="assets/logos/bk-icon.png" alt="" class="floating-icon" />
+                <div>
+                  <strong>Brandt &amp; Kern Clinical Suite</strong>
+                  <span>4 Integrated Medical Divisions</span>
+                </div>
+              </div>
+              <div class="floating-metrics">
+                <div>
+                  <span class="metric-val">Log 4+</span>
+                  <span class="metric-lbl">WBC Filtration</span>
+                </div>
+                <div>
+                  <span class="metric-val">ISO 7</span>
+                  <span class="metric-lbl">Cleanroom</span>
+                </div>
+                <div>
+                  <span class="metric-val">14 kg</span>
+                  <span class="metric-lbl">Planar Rehab</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brand Strip of 4 Product Logos -->
+      <div class="container">
+        <div class="brand-roster">
+          <div class="roster-label">OUR SPECIALIZED BRANDS</div>
+          <div class="roster-logos">
+            <a href="#product-novasil" class="roster-item" title="Novasil — Silicone Implants">
+              <img src="assets/logos/novasil-logo.png" alt="Novasil" />
+            </a>
+            <a href="#product-aurasil" class="roster-item" title="Aurasil — Tissue Expanders">
+              <img src="assets/logos/aurasil-logo.png" alt="Aurasil — Gentle Silicone Barrier Therapy" />
+            </a>
+            <a href="#product-leukosafe" class="roster-item" title="LeukoSafe — Leukocyte Filtration">
+              <img src="assets/logos/leukosafe-logo.png" alt="LeukoSafe" />
+            </a>
+            <a href="#product-adaptive" class="roster-item" title="Adaptive Cybernetics — Robotic Rehabilitation">
+              <img src="assets/logos/adaptive-cybernetics-logo.png" alt="Adaptive Cybernetics" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Portfolio Section -->
+    <section class="section portfolio-section" id="portfolio">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-bar"></span>
+              <span>PRODUCT PORTFOLIO</span>
+            </div>
+            <h2>FOUR CLINICAL DIVISIONS. ONE ENGINEERING STANDARD.</h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Filter product divisions">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Divisions (4)</button>
+            <button type="button" class="filter-btn" data-filter="implantable" role="tab" aria-selected="false">Silicone &amp; Reconstructive</button>
+            <button type="button" class="filter-btn" data-filter="filtration" role="tab" aria-selected="false">Blood Filtration</button>
+            <button type="button" class="filter-btn" data-filter="robotics" role="tab" aria-selected="false">Neuro-Robotics</button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- Card 1: Novasil -->
+          <article class="product-card" id="product-novasil" data-category="implantable">
+            <div class="product-media">
+              <img src="assets/images/product-novasil.jpg" alt="Novasil medical-grade cohesive silicone implants" loading="lazy" />
+              <span class="category-chip">Reconstructive &amp; Aesthetic Surgery</span>
+            </div>
+            <div class="product-body">
+              <div class="product-brand-lockup">
+                <img src="assets/logos/novasil-logo.png" alt="Novasil logo" class="product-logo-img" />
+              </div>
+              <h3>Cohesive Silicone Gel Implants</h3>
+              <p>
+                Engineered with high-purity medical-grade silicone elastomer shells and multi-layer diffusion barriers. Available in smooth and micro-textured surfaces with form-stable cohesive gel matrices for predictable surgical contour and long-term shell integrity.
+              </p>
+              <ul class="spec-highlights">
+                <li><strong>Geometry:</strong> Round &amp; Anatomical</li>
+                <li><strong>Gel Matrix:</strong> Cohesive Grade I&ndash;III</li>
+                <li><strong>Shell:</strong> 7-Layer Barrier Elastomer</li>
+              </ul>
+              <div class="product-actions">
+                <button type="button" class="btn btn-primary open-modal-btn" data-product="novasil">Technical Specs</button>
+                <button type="button" class="btn btn-ghost add-rfq-btn" data-product="novasil" data-label="Novasil (Silicone Implants)">+ Add to Inquiry</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Aurasil -->
+          <article class="product-card" id="product-aurasil" data-category="implantable">
+            <div class="product-media">
+              <img src="assets/images/product-aurasil.jpg" alt="Aurasil silicone tissue expander with remote injection port" loading="lazy" />
+              <span class="category-chip">Staged Tissue Reconstruction</span>
+            </div>
+            <div class="product-body">
+              <div class="product-brand-lockup">
+                <img src="assets/logos/aurasil-logo.png" alt="Aurasil Gentle Silicone Barrier Therapy logo" class="product-logo-img product-logo-tall" />
+              </div>
+              <h3>Silicone Tissue Expander Systems</h3>
+              <p>
+                Gentle silicone barrier therapy engineered for controlled, atraumatic tissue expansion in reconstructive, burn, and post-oncologic procedures. Features directional reinforcement bases and precision self-sealing titanium/silicone injection ports.
+              </p>
+              <ul class="spec-highlights">
+                <li><strong>Port Options:</strong> Integrated Magnetic &amp; Remote</li>
+                <li><strong>Volumes:</strong> 50 cc &ndash; 1,000 cc</li>
+                <li><strong>Septum:</strong> Needle-Guard Self-Sealing</li>
+              </ul>
+              <div class="product-actions">
+                <button type="button" class="btn btn-primary open-modal-btn" data-product="aurasil">Technical Specs</button>
+                <button type="button" class="btn btn-ghost add-rfq-btn" data-product="aurasil" data-label="Aurasil (Tissue Expander)">+ Add to Inquiry</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: LeukoSafe -->
+          <article class="product-card" id="product-leukosafe" data-category="filtration">
+            <div class="product-media">
+              <img src="assets/images/product-leukosafe.jpg" alt="LeukoSafe leukocyte-reduction blood filtration chamber" loading="lazy" />
+              <span class="category-chip">Transfusion &amp; Blood Bank Systems</span>
+            </div>
+            <div class="product-body">
+              <div class="product-brand-lockup">
+                <img src="assets/logos/leukosafe-logo.png" alt="LeukoSafe logo" class="product-logo-img product-logo-compact" />
+              </div>
+              <h3>Next-Generation Leukocyte Reduction Filter</h3>
+              <p>
+                High-performance clinical alternative to conventional leukocyte filters. Multi-gradient hydrophilic non-woven polymer media delivers &gt;99.99% (Log 4+) white blood cell depletion while preserving red blood cell and platelet recovery with minimal hold-up loss.
+              </p>
+              <ul class="spec-highlights">
+                <li><strong>Depletion:</strong> &gt;99.99% (Log 4+ WBC)</li>
+                <li><strong>Residual WBC:</strong> &lt; 1 &times; 10&#x2076; / Unit</li>
+                <li><strong>Modes:</strong> Pre-Storage Lab &amp; Bedside</li>
+              </ul>
+              <div class="product-actions">
+                <button type="button" class="btn btn-primary open-modal-btn" data-product="leukosafe">Technical Specs</button>
+                <button type="button" class="btn btn-ghost add-rfq-btn" data-product="leukosafe" data-label="LeukoSafe (Leukocyte Filter)">+ Add to Inquiry</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Adaptive Cybernetics -->
+          <article class="product-card" id="product-adaptive" data-category="robotics">
+            <div class="product-media">
+              <img src="assets/images/product-adaptive.jpg" alt="Adaptive Cybernetics planar upper-limb neuro-rehabilitation robot" loading="lazy" />
+              <span class="category-chip">AI-Powered Neuro-Rehabilitation</span>
+            </div>
+            <div class="product-body">
+              <div class="product-brand-lockup">
+                <img src="assets/logos/adaptive-cybernetics-logo.png" alt="Adaptive Cybernetics logo" class="product-logo-img" />
+              </div>
+              <h3>Physical Intelligence Rehabilitation Robotics</h3>
+              <p>
+                Portable, clinically intelligent neuro-rehabilitation robotics combining 2D planar arm therapy, functional haptic hand/wrist training, and connected tele-rehabilitation software. Continuously senses patient effort and adapts assistance in real time across clinic and home care.
+              </p>
+              <ul class="spec-highlights">
+                <li><strong>Systems:</strong> Planar Arm + Haptic Hand/Wrist</li>
+                <li><strong>Footprint:</strong> 14 kg Table-Mount (&lt;1 min setup)</li>
+                <li><strong>Software:</strong> Care Platform &amp; Serious Games</li>
+              </ul>
+              <div class="product-actions">
+                <button type="button" class="btn btn-primary open-modal-btn" data-product="adaptive">Technical Specs</button>
+                <button type="button" class="btn btn-ghost add-rfq-btn" data-product="adaptive" data-label="Adaptive Cybernetics (Rehab Robotics)">+ Add to Inquiry</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Clinical Explorer -->
+    <section class="section explorer-section" id="explorer">
+      <div class="container">
+        <div class="section-center-head">
+          <div class="eyebrow eyebrow-center">
+            <span class="eyebrow-bar"></span>
+            <span>INTERACTIVE CLINICAL WORKBENCH</span>
+          </div>
+          <h2>CONFIGURE &amp; COMPARE CLINICAL PARAMETERS.</h2>
+          <p>Select a Brandt &amp; Kern product division to inspect sizing matrices, filtration performance, or robotic rehabilitation architecture.</p>
+        </div>
+
+        <div class="explorer-shell">
+          <div class="explorer-tabs" role="tablist" aria-label="Clinical Explorer Divisions">
+            <button type="button" class="exp-tab active" data-tab="novasil" role="tab" aria-selected="true">
+              <span class="exp-num">01</span>
+              <span>Novasil Implants</span>
+            </button>
+            <button type="button" class="exp-tab" data-tab="aurasil" role="tab" aria-selected="false">
+              <span class="exp-num">02</span>
+              <span>Aurasil Expander</span>
+            </button>
+            <button type="button" class="exp-tab" data-tab="leukosafe" role="tab" aria-selected="false">
+              <span class="exp-num">03</span>
+              <span>LeukoSafe Filter</span>
+            </button>
+            <button type="button" class="exp-tab" data-tab="adaptive" role="tab" aria-selected="false">
+              <span class="exp-num">04</span>
+              <span>Adaptive Cybernetics</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: Novasil Sizing Configurator -->
+          <div class="exp-panel active" id="panel-novasil" role="tabpanel">
+            <div class="exp-grid">
+              <div class="exp-controls">
+                <h3>Novasil Surgical Profile Configurator</h3>
+                <p>Configure implant geometry, surface finish, and projection profile to preview clinical specifications and REF coding.</p>
+
+                <div class="control-group">
+                  <label>Envelope Geometry</label>
+                  <div class="segmented" data-config="geometry">
+                    <button type="button" class="seg-btn active" data-value="Round">Round Symmetrical</button>
+                    <button type="button" class="seg-btn" data-value="Anatomical">Anatomical Teardrop</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label>Surface Topology</label>
+                  <div class="segmented" data-config="surface">
+                    <button type="button" class="seg-btn active" data-value="Micro-Textured">Micro-Textured (Ra 18&mu;m)</button>
+                    <button type="button" class="seg-btn" data-value="Smooth">Ultra-Smooth</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label>Projection Profile</label>
+                  <div class="segmented" data-config="projection">
+                    <button type="button" class="seg-btn" data-value="Low">Low</button>
+                    <button type="button" class="seg-btn active" data-value="Moderate">Moderate+</button>
+                    <button type="button" class="seg-btn" data-value="High">High</button>
+                    <button type="button" class="seg-btn" data-value="Ultra">Ultra-High</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exp-readout">
+                <div class="readout-header">
+                  <span class="ref-code" id="novasilRef">REF BK-NV-R-MT-MP</span>
+                  <span class="badge-teal">Medical-Grade Cohesive Silicone</span>
+                </div>
+                <div class="readout-metrics">
+                  <div class="readout-box">
+                    <span>Volume Range</span>
+                    <strong id="novasilVolume">150 cc &ndash; 650 cc</strong>
+                  </div>
+                  <div class="readout-box">
+                    <span>Base Width Span</span>
+                    <strong id="novasilBase">9.5 cm &ndash; 14.8 cm</strong>
+                  </div>
+                  <div class="readout-box">
+                    <span>Projection Span</span>
+                    <strong id="novasilProj">3.4 cm &ndash; 5.1 cm</strong>
+                  </div>
+                  <div class="readout-box">
+                    <span>Gel Cohesivity</span>
+                    <strong id="novasilGel">Grade II Form-Stable</strong>
+                  </div>
+                </div>
+                <div class="readout-note">
+                  <strong>Shell Engineering:</strong> 7-layer low-bleed fluorosilicone barrier elastomer verified to ISO 14607 fatigue and rupture resistance standards. Dual-sterilized, latex-free, pyrogen-free.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Aurasil Expander Protocol -->
+          <div class="exp-panel" id="panel-aurasil" role="tabpanel" hidden>
+            <div class="exp-grid">
+              <div class="exp-controls">
+                <h3>Aurasil Tissue Expansion Architecture</h3>
+                <p>Compare port configurations and expansion envelopes designed for gentle silicone barrier therapy and controlled soft-tissue recruitment.</p>
+
+                <div class="control-group">
+                  <label>Injection Port Configuration</label>
+                  <div class="segmented" data-config="aurasilPort">
+                    <button type="button" class="seg-btn active" data-value="Integrated">Integrated Magnetic Valve</button>
+                    <button type="button" class="seg-btn" data-value="Remote">Remote Titanium/Silicone Dome</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label>Clinical Application Zone</label>
+                  <div class="segmented" data-config="aurasilZone">
+                    <button type="button" class="seg-btn active" data-value="Breast">Post-Mastectomy Reconstruction</button>
+                    <button type="button" class="seg-btn" data-value="Craniofacial">Scalp / Burn / Extremity</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exp-readout">
+                <div class="readout-header">
+                  <span class="ref-code" id="aurasilRef">REF BK-AU-INT-BR</span>
+                  <span class="badge-teal">Gentle Silicone Barrier Therapy</span>
+                </div>
+                <div class="readout-metrics">
+                  <div class="readout-box">
+                    <span>Nominal Fill Range</span>
+                    <strong id="aurasilFill">250 cc &ndash; 850 cc</strong>
+                  </div>
+                  <div class="readout-box">
+                    <span>Port Localization</span>
+                    <strong id="aurasilLoc">Rare-Earth Magnetic Finder</strong>
+                  </div>
+                  <div class="readout-box">
+                    <span>Valve Integrity</span>
+                    <strong id="aurasilValve">&gt;100 Punctures (21G Huber)</strong>
+                  </div>
+                  <div class="readout-box">
+                    <span>Directional Base</span>
+                    <strong id="aurasilBase">Reinforced Anterior Projection</strong>
+                  </div>
+                </div>
+                <div class="readout-note">
+                  <strong>Barrier &amp; Septum Design:</strong> Titanium needle-stop backplate prevents accidental posterior puncture, while the low-durometer textured silicone shell minimizes capsular friction during serial saline expansion.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: LeukoSafe Filtration Benchmark -->
+          <div class="exp-panel" id="panel-leukosafe" role="tabpanel" hidden>
+            <div class="exp-grid">
+              <div class="exp-controls">
+                <h3>LeukoSafe Leukocyte Reduction Performance</h3>
+                <p>A modern, high-efficiency clinical alternative to legacy leukocyte filters. Engineered for rapid blood bank processing and safe bedside transfusion.</p>
+
+                <div class="control-group">
+                  <label>Filtration Application</label>
+                  <div class="segmented" data-config="leukoMode">
+                    <button type="button" class="seg-btn active" data-value="RBC">Packed Red Blood Cells (RBC)</button>
+                    <button type="button" class="seg-btn" data-value="PLT">Platelet Concentrate (PLT)</button>
+                    <button type="button" class="seg-btn" data-value="WB">Whole Blood Pre-Storage</button>
+                  </div>
+                </div>
+
+                <div class="leuko-bars">
+                  <div class="bar-row">
+                    <div class="bar-label">
+                      <span>WBC Depletion Efficiency</span>
+                      <strong id="leukoEfficiency">99.994% (Log 4.2)</strong>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width: 99%"></div></div>
+                  </div>
+                  <div class="bar-row">
+                    <div class="bar-label">
+                      <span>Cellular Component Recovery</span>
+                      <strong id="leukoRecovery">93.5% RBC Recovery</strong>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill bar-fill-blue" id="leukoRecoveryBar" style="width: 93.5%"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exp-readout">
+                <div class="readout-header">
+                  <span class="ref-code" id="leukoRef">REF BK-LS-RBC-400</span>
+                  <span class="badge-teal">ISO 3826 &amp; AABB Compliant</span>
+                </div>
+                <div class="readout-metrics">
+                  <div class="readout-box">
+                    <span>Residual Leukocytes</span>
+                    <strong id="leukoResidual">&lt; 5 &times; 10&#x2075; / Unit</strong>
+                  </div>
+                  <div class="readout-box">
+                    <span>Filtration Time</span>
+                    <strong id="leukoTime">12 &ndash; 18 min (Gravity)</strong>
+                  </div>
+                  <div class="readout-box">
+                    <span>Hold-Up Volume</span>
+                    <strong id="leukoHoldup">26 mL (Ultra-Low Loss)</strong>
+                  </div>
+                  <div class="readout-box">
+                    <span>Hemolysis Rate</span>
+                    <strong id="leukoHemolysis">&lt; 0.15% Post-Filtration</strong>
+                  </div>
+                </div>
+                <div class="readout-note">
+                  <strong>Why LeukoSafe:</strong> Surface-modified melt-blown PBT micro-fiber gradient matrix traps leukocytes via selective physical sieving and charge-affinity without activating complement or bradykinin release.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 4: Adaptive Cybernetics Ecosystem -->
+          <div class="exp-panel" id="panel-adaptive" role="tabpanel" hidden>
+            <div class="exp-grid">
+              <div class="exp-controls">
+                <h3>Adaptive Cybernetics: Physical Intelligence</h3>
+                <p>Inspired by clinical decentralized neuro-rehabilitation robotics, Adaptive Cybernetics unites robotic kinematics, functional haptics, and cloud telemetry from hospital ICU to home.</p>
+
+                <div class="control-group">
+                  <label>Select System Module</label>
+                  <div class="segmented" data-config="adaptiveMod">
+                    <button type="button" class="seg-btn active" data-value="Arm">AC-Planar Arm Robot</button>
+                    <button type="button" class="seg-btn" data-value="Hand">AC-Hand &amp; Wrist Haptics</button>
+                    <button type="button" class="seg-btn" data-value="Cloud">Care Telemetry Platform</button>
+                  </div>
+                </div>
+
+                <div class="care-continuum">
+                  <div class="continuum-step"><span>01</span><strong>Acute Hospital</strong><small>Automated baseline ROM &amp; torque assessment</small></div>
+                  <div class="continuum-step"><span>02</span><strong>Day Rehab Center</strong><small>High-rep gamified assist-as-needed therapy</small></div>
+                  <div class="continuum-step"><span>03</span><strong>Home Tele-Rehab</strong><small>Remote clinician prescription &amp; progress sync</small></div>
+                </div>
+              </div>
+
+              <div class="exp-readout">
+                <div class="readout-header">
+                  <span class="ref-code" id="adaptiveRef">MOD AC-ARM-2D</span>
+                  <span class="badge-teal">Adaptive Physical Intelligence</span>
+                </div>
+                <div class="readout-metrics">
+                  <div class="readout-box">
+                    <span>Target Anatomy</span>
+                    <strong id="adaptiveTarget">Shoulder &amp; Elbow (Proximal)</strong>
+                  </div>
+                  <div class="readout-box">
+                    <span>Adaptive Control</span>
+                    <strong id="adaptiveControl">1,000 Hz Assist-As-Needed</strong>
+                  </div>
+                  <div class="readout-box">
+                    <span>Hardware Portability</span>
+                    <strong id="adaptiveWeight">14 kg &bull; &lt;60s Desk Clamp</strong>
+                  </div>
+                  <div class="readout-box">
+                    <span>Modular Accessories</span>
+                    <strong id="adaptiveModAcc">SmartGrip &bull; Anti-Gravity Support</strong>
+                  </div>
+                </div>
+                <div class="readout-note" id="adaptiveNote">
+                  <strong>Clinical Intelligence:</strong> Continuously measures movement smoothness, active effort, and range of motion during every repetition—automatically scaling resistance or support just like a skilled therapist.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quality & Engineering Section -->
+    <section class="section quality-section" id="quality">
+      <div class="container">
+        <div class="quality-layout">
+          <div class="quality-intro">
+            <div class="eyebrow">
+              <span class="eyebrow-bar"></span>
+              <span>REGULATORY &amp; MANUFACTURING EXCELLENCE</span>
+            </div>
+            <h2>BUILT FOR GLOBAL HOSPITAL &amp; TENDER STANDARDS.</h2>
+            <p>
+              Every Brandt &amp; Kern product passes validated cleanroom manufacturing, automated optical metrology, and batch-level UDI serialization before reaching surgical suites, blood banks, or neuro-rehabilitation centers.
+            </p>
+            <div class="cert-badges">
+              <span class="cert-pill">ISO 13485:2016</span>
+              <span class="cert-pill">ISO 10993 Biocompatibility</span>
+              <span class="cert-pill">ISO 14644 Class 7</span>
+              <span class="cert-pill">EU MDR / UDI Ready</span>
+            </div>
+          </div>
+
+          <div class="quality-cards">
+            <div class="q-card">
+              <div class="q-icon">01</div>
+              <h3>Validated Cleanroom Assembly</h3>
+              <p>Implantable silicones (Novasil, Aurasil) and blood filtration assemblies (LeukoSafe) are produced in ISO Class 7/8 controlled environments with automated particulate monitoring.</p>
+            </div>
+            <div class="q-card">
+              <div class="q-icon">02</div>
+              <h3>Biocompatibility &amp; Sterility</h3>
+              <p>Comprehensive ISO 10993 cytotoxicity, sensitization, hemolysis, and LAL endotoxin testing with validated EO and gamma sterilization cycles.</p>
+            </div>
+            <div class="q-card">
+              <div class="q-icon">03</div>
+              <h3>Cyber-Physical Safety (IEC 60601)</h3>
+              <p>Adaptive Cybernetics robotic systems feature redundant torque-limiting firmware, hardware e-stop loops, and HIPAA/GDPR-aligned clinical telemetry encryption.</p>
+            </div>
+            <div class="q-card">
+              <div class="q-icon">04</div>
+              <h3>Full REF / LOT / UDI Traceability</h3>
+              <p>End-to-end GS1 UDI barcoding and electronic device history records (eDHR) supporting rapid hospital inventory intake and government tender audits.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Brandt & Kern -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-card-visual">
+          <div class="about-pattern-tile">
+            <img src="assets/logos/bk-logo-white.png" alt="Brandt & Kern" class="about-white-logo" />
+            <p class="about-quote">
+              &ldquo;Precision, reliability, innovation, and trust &mdash; engineered into every implant, filter, and intelligent clinical system.&rdquo;
+            </p>
+            <div class="about-stats">
+              <div>
+                <strong>4</strong>
+                <span>Flagship Product Lines</span>
+              </div>
+              <div>
+                <strong>360&deg;</strong>
+                <span>Hospital-to-Home Care</span>
+              </div>
+              <div>
+                <strong>B2B</strong>
+                <span>Direct Institutional Supply</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-bar"></span>
+            <span>ABOUT BRANDT &amp; KERN</span>
+          </div>
+          <h2>PARTNERING WITH CLINICIANS, HOSPITALS &amp; HEALTH SYSTEMS.</h2>
+          <p>
+            Brandt &amp; Kern is positioned as a specialized B2B medical devices and clinical machinery manufacturer serving surgeons, private hospitals, blood transfusion centers, government healthcare institutions, and international distribution partners.
+          </p>
+          <p>
+            By uniting polymer biomaterials engineering (<strong>Novasil</strong> &amp; <strong>Aurasil</strong>), critical-care fluid separation (<strong>LeukoSafe</strong>), and cyber-physical rehabilitation robotics (<strong>Adaptive Cybernetics</strong>) under a unified quality system, we simplify institutional procurement without compromising clinical specialization.
+          </p>
+          <div class="about-pillars">
+            <div class="pillar-item">
+              <strong>Direct OEM &amp; Institutional Support</strong>
+              <span>Dedicated technical dossiers, tender documentation, and clinical training teams.</span>
+            </div>
+            <div class="pillar-item">
+              <strong>Global Supply Continuity</strong>
+              <span>Consistent batch availability and temperature-monitored sterile logistics.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B2B Procurement & Inquiry Section -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <div class="eyebrow">
+            <span class="eyebrow-bar"></span>
+            <span>B2B PROCUREMENT &amp; CLINICAL INQUIRIES</span>
+          </div>
+          <h2>REQUEST TECHNICAL DOSSIERS OR INSTITUTIONAL PRICING.</h2>
+          <p>
+            Connect with Brandt &amp; Kern&rsquo;s clinical specialists for product catalogs, IFU documentation, hospital evaluation units, or regional distribution partnerships.
+          </p>
+
+          <div class="contact-methods">
+            <div class="c-method">
+              <span class="c-label">Institutional Desk</span>
+              <strong>procurement@brandtkern-med.com</strong>
+            </div>
+            <div class="c-method">
+              <span class="c-label">Clinical &amp; Regulatory Affairs</span>
+              <strong>regulatory@brandtkern-med.com</strong>
+            </div>
+            <div class="c-method">
+              <span class="c-label">Supported Channels</span>
+              <strong>Hospitals &bull; Blood Banks &bull; Rehab Centers &bull; Gov. Tenders</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <form id="rfqForm" novalidate>
+            <h3>Product &amp; Dossier Request</h3>
+            <p class="form-sub">Select one or more product lines to include in your inquiry.</p>
+
+            <div class="product-checkboxes" id="formProductChecks">
+              <label class="check-tile">
+                <input type="checkbox" name="products" value="Novasil (Silicone Implants)" />
+                <span><strong>Novasil</strong><small>Silicone Implants</small></span>
+              </label>
+              <label class="check-tile">
+                <input type="checkbox" name="products" value="Aurasil (Tissue Expander)" />
+                <span><strong>Aurasil</strong><small>Tissue Expander</small></span>
+              </label>
+              <label class="check-tile">
+                <input type="checkbox" name="products" value="LeukoSafe (Leukocyte Filter)" />
+                <span><strong>LeukoSafe</strong><small>Leukocyte Filter</small></span>
+              </label>
+              <label class="check-tile">
+                <input type="checkbox" name="products" value="Adaptive Cybernetics (Rehab Robotics)" />
+                <span><strong>Adaptive Cybernetics</strong><small>Neuro-Rehab Robotics</small></span>
+              </label>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="fullName">Full Name &amp; Title *</label>
+                <input type="text" id="fullName" name="fullName" placeholder="Dr. Elena Brandt / Procurement Lead" required />
+              </div>
+              <div class="field">
+                <label for="organization">Hospital / Institution *</label>
+                <input type="text" id="organization" name="organization" placeholder="University Medical Center" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="email">Institutional Email *</label>
+                <input type="email" id="email" name="email" placeholder="name@hospital.org" required />
+              </div>
+              <div class="field">
+                <label for="facilityType">Facility Category</label>
+                <select id="facilityType" name="facilityType">
+                  <option value="Hospital / Surgical Center">Hospital / Surgical Center</option>
+                  <option value="Blood Bank / Transfusion Service">Blood Bank / Transfusion Service</option>
+                  <option value="Neuro-Rehabilitation Clinic">Neuro-Rehabilitation Clinic</option>
+                  <option value="Government Health Tender">Government Health Tender</option>
+                  <option value="Medical Distributor">Medical Distributor</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="notes">Clinical Requirements or Volume Notes</label>
+              <textarea id="notes" name="notes" rows="3" placeholder="Specify required implant profiles, annual filter volumes, or clinical robotics demonstration dates..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Submit Institutional Inquiry</button>
+            <div class="form-feedback" id="formFeedback" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Branded Houston Footer -->
+  <footer class="site-footer">
+    <div class="footer-pattern" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logos/bk-logo-white.png" alt="Brandt & Kern" class="footer-logo" />
+        <p>
+          Precision B2B medical devices, implantable biomaterials, transfusion filtration systems, and AI-powered rehabilitation robotics.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Product Divisions</h4>
+        <ul>
+          <li><a href="#product-novasil">Novasil &mdash; Silicone Implants</a></li>
+          <li><a href="#product-aurasil">Aurasil &mdash; Tissue Expanders</a></li>
+          <li><a href="#product-leukosafe">LeukoSafe &mdash; Leukocyte Filters</a></li>
+          <li><a href="#product-adaptive">Adaptive Cybernetics</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Engineering &amp; Compliance</h4>
+        <ul>
+          <li><a href="#explorer">Clinical Spec Explorer</a></li>
+          <li><a href="#quality">ISO 13485:2016 QMS</a></li>
+          <li><a href="#about">Institutional Supply</a></li>
+          <li><a href="#contact">Request Technical Dossier</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Brandt &amp; Kern Medical Devices. All rights reserved.</span>
+      <span>For qualified healthcare professionals &amp; institutional procurement only.</span>
+    </div>
+  </footer>
+
+  <!-- Technical Specification Modal -->
+  <div class="modal-backdrop" id="specModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close specification dialog">&times;</button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
