@@ -445,10 +445,12 @@ h3 {
   background: var(--white);
 }
 
-.hero-img {
+.hero-img,
+.hero-video {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
+  display: block;
 }
 
 .hero-floating-card {
