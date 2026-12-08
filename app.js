@@ -1,42 +1,6 @@
 (() => {
   'use strict';
 
-  // --- Background Story Video Play/Pause Control ---
-  const visionVideo = document.getElementById('visionVideo');
-  const visionToggleBtn = document.getElementById('visionToggleBtn');
-  if (visionVideo && visionToggleBtn) {
-    const hasSource = Boolean(visionVideo.querySelector('source[src]'));
-    if (!hasSource) {
-      visionToggleBtn.setAttribute('hidden', '');
-    } else {
-      const iconEl = visionToggleBtn.querySelector('.toggle-icon');
-      const textEl = visionToggleBtn.querySelector('.toggle-text');
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      const syncVideoBtn = (isPaused) => {
-        visionToggleBtn.setAttribute('aria-pressed', String(isPaused));
-        visionToggleBtn.setAttribute('aria-label', isPaused ? 'Play background video' : 'Pause background video');
-        if (iconEl) iconEl.innerHTML = isPaused ? '&#9654;' : '&#10074;&#10074;';
-        if (textEl) textEl.textContent = isPaused ? 'Play Motion' : 'Pause Motion';
-      };
-
-      if (prefersReduced) {
-        visionVideo.pause();
-        syncVideoBtn(true);
-      }
-
-      visionToggleBtn.addEventListener('click', () => {
-        if (visionVideo.paused) {
-          visionVideo.play().catch(() => {});
-          syncVideoBtn(false);
-        } else {
-          visionVideo.pause();
-          syncVideoBtn(true);
-        }
-      });
-    }
-  }
-
   // --- Mobile Navigation Toggle ---
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileNav = document.getElementById('mobileNav');
