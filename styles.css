@@ -669,6 +669,10 @@ h3 {
   border-color: var(--turquoise);
 }
 
+.video-toggle-btn[hidden] {
+  display: none;
+}
+
 @media (max-width: 720px) {
   .video-story-section {
     min-height: 520px;
