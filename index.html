@@ -35,6 +35,7 @@
       </a>
 
       <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#vision">Vision</a>
         <a href="#portfolio">Products</a>
         <a href="#explorer">Clinical Explorer</a>
         <a href="#quality">Quality Systems</a>
@@ -56,6 +57,7 @@
 
     <!-- Mobile Drawer -->
     <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#vision">Vision</a>
       <a href="#portfolio">Products</a>
       <a href="#explorer">Clinical Explorer</a>
       <a href="#quality">Quality Systems</a>
@@ -102,9 +104,7 @@
 
         <div class="hero-visual">
           <div class="hero-image-frame">
-            <video class="hero-video" autoplay loop muted playsinline preload="metadata" poster="assets/images/hero-poster.jpg" aria-label="Brandt & Kern clinical engineering and patient recovery showcase">
-              <source src="assets/video/bk-hero-reel.mp4" type="video/mp4" />
-            </video>
+            <img src="assets/images/hero-medtech.jpg" alt="Brandt & Kern medical engineering and robotics cleanroom laboratory" class="hero-img" />
             <div class="hero-floating-card">
               <div class="floating-card-head">
                 <img src="assets/logos/bk-icon.png" alt="" class="floating-icon" />
@@ -152,6 +152,52 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- Full-Width Background Video Story Section (16:9 Landscape) -->
+    <section class="video-story-section" id="vision" aria-label="Brandt & Kern clinical purpose">
+      <!-- Replace assets/video/bk-hero-reel.mp4 with any 16:9 (1920x1080 or 1280x720) MP4 video -->
+      <video
+        class="video-story-bg"
+        id="visionVideo"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="metadata"
+        poster="assets/images/hero-poster.jpg"
+      >
+        <source src="assets/video/bk-hero-reel.mp4" type="video/mp4" />
+      </video>
+      <div class="video-story-scrim" aria-hidden="true"></div>
+
+      <div class="container video-story-content">
+        <div class="video-story-copy">
+          <div class="eyebrow eyebrow-light">
+            <span class="eyebrow-bar"></span>
+            <span>RESTORING POSSIBILITY &bull; HUMAN-CENTERED MEDTECH</span>
+          </div>
+          <h2>LIFE MOVES FORWARD WHEN PRECISION MEETS CARE.</h2>
+          <p>
+            Behind every Brandt &amp; Kern device is a patient returning to strength, comfort, and independence. Across cohesive reconstructive silicones (<strong>Novasil</strong> &amp; <strong>Aurasil</strong>), high-purity blood filtration (<strong>LeukoSafe</strong>), and intelligent neuro-rehabilitation (<strong>Adaptive Cybernetics</strong>), our engineering bridges clinical rigor with human recovery.
+          </p>
+          <div class="video-story-actions">
+            <a href="#portfolio" class="btn btn-turquoise btn-lg">Discover Clinical Divisions</a>
+            <a href="#contact" class="btn btn-outline-light btn-lg">Partner With Us</a>
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="video-toggle-btn"
+        id="visionToggleBtn"
+        aria-pressed="false"
+        aria-label="Pause background video"
+      >
+        <span class="toggle-icon" aria-hidden="true">&#10074;&#10074;</span>
+        <span class="toggle-text">Pause Motion</span>
+      </button>
     </section>
 
     <!-- Product Portfolio Section -->
