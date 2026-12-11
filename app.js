@@ -438,6 +438,7 @@
       const organization = document.getElementById('organization').value.trim();
       const email = document.getElementById('email').value.trim();
       const facilityType = document.getElementById('facilityType').value;
+      const rfqConsent = document.getElementById('rfqConsent');
       const checkedProducts = Array.from(formCheckboxes)
         .filter((cb) => cb.checked)
         .map((cb) => cb.value);
@@ -446,6 +447,14 @@
         formFeedback.className = 'form-feedback error';
         formFeedback.textContent = 'Please complete your name, institution, and a valid institutional email address.';
         formFeedback.removeAttribute('hidden');
+        return;
+      }
+
+      if (rfqConsent && !rfqConsent.checked) {
+        formFeedback.className = 'form-feedback error';
+        formFeedback.textContent = 'Please confirm consent under our Privacy & DPDP/GDPR Notice before submitting your inquiry.';
+        formFeedback.removeAttribute('hidden');
+        rfqConsent.focus();
         return;
       }
 
@@ -463,4 +472,168 @@
       formFeedback.removeAttribute('hidden');
     });
   }
+
+  // --- DPDP Act 2023 / GDPR / ePrivacy / CCPA Cookie & Privacy Governance ---
+  const CONSENT_KEY = 'bk_consent_v1';
+  const gpcEnabled = Boolean(navigator.globalPrivacyControl);
+  const cookieBanner = document.getElementById('cookieBanner');
+  const cookieModal = document.getElementById('cookieModal');
+  const legalModal = document.getElementById('legalModal');
+  const legalModalBody = document.getElementById('legalModalBody');
+  const toggleFunctional = document.getElementById('toggleFunctional');
+  const toggleAnalytics = document.getElementById('toggleAnalytics');
+  const gpcStatusNote = document.getElementById('gpcStatusNote');
+
+  function readConsent() {
+    try {
+      const raw = localStorage.getItem(CONSENT_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    const match = document.cookie.match(new RegExp(`(?:^|; )${CONSENT_KEY}=([^;]*)`));
+    if (match) {
+      try { return JSON.parse(decodeURIComponent(match[1])); } catch (_) {}
+    }
+    return null;
+  }
+
+  function writeConsent(prefs) {
+    const payload = {
+      necessary: true,
+      functional: Boolean(prefs.functional),
+      analytics: Boolean(prefs.analytics),
+      gpcApplied: gpcEnabled,
+      updatedAt: new Date().toISOString()
+    };
+    const encoded = encodeURIComponent(JSON.stringify(payload));
+    const secure = location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = `${CONSENT_KEY}=${encoded}; Max-Age=15552000; Path=/; SameSite=Lax${secure}`;
+    try { localStorage.setItem(CONSENT_KEY, JSON.stringify(payload)); } catch (_) {}
+    if (cookieBanner) cookieBanner.setAttribute('hidden', '');
+    return payload;
+  }
+
+  function openDialog(el) {
+    if (!el) return;
+    el.removeAttribute('hidden');
+    el.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDialog(el) {
+    if (!el) return;
+    el.setAttribute('hidden', '');
+    el.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function openCookiePreferences() {
+    const current = readConsent() || { functional: false, analytics: false };
+    if (toggleFunctional) toggleFunctional.checked = gpcEnabled ? false : Boolean(current.functional);
+    if (toggleAnalytics) toggleAnalytics.checked = gpcEnabled ? false : Boolean(current.analytics);
+    if (gpcStatusNote) {
+      if (gpcEnabled) gpcStatusNote.removeAttribute('hidden');
+      else gpcStatusNote.setAttribute('hidden', '');
+    }
+    openDialog(cookieModal);
+  }
+
+  const legalDocs = {
+    privacy: `
+      <div class="legal-doc">
+        <h2 id="legalModalTitle">Privacy &amp; Data Protection Notice</h2>
+        <p><strong>Data Fiduciary / Controller:</strong> Brandt &amp; Kern Medical Devices</p>
+        <h4>1. Personal Data Collected &amp; Purpose (DPDP Act 2023 Sec. 5 / GDPR Art. 13)</h4>
+        <p>When you submit our Institutional Inquiry form, we collect your name, title, hospital/organization, institutional email, facility category, and product notes solely to provide technical dossiers, pricing, and regulatory documentation.</p>
+        <h4>2. Legal Basis &amp; Withdrawal of Consent</h4>
+        <p>Optional browser storage and inquiry processing rely on your explicit, informed, and unconditional consent. You can withdraw consent or adjust cookie choices anytime via <strong>Cookie Settings</strong> in the footer.</p>
+        <h4>3. Global Privacy Rights (India DPDP, EU/UK GDPR, US CCPA/CPRA)</h4>
+        <ul>
+          <li>Right to access, correct, or erase personal data;</li>
+          <li>Right to opt out of non-essential tracking (we honor browser <strong>Global Privacy Control (GPC)</strong> signals automatically and do not sell personal data);</li>
+          <li>Zero third-party ad networks or unconsented tracking scripts.</li>
+        </ul>
+        <h4>4. Data Protection &amp; Grievance Officer</h4>
+        <p>Contact <strong>regulatory@brandtkern-med.com</strong> for data access, correction, erasure, or grievance redressal.</p>
+      </div>
+    `,
+    cookies: `
+      <div class="legal-doc">
+        <h2 id="legalModalTitle">Cookie &amp; Browser Storage Policy</h2>
+        <p>Brandt &amp; Kern minimizes browser storage and sets no non-essential cookies without prior consent (GDPR Art. 6, ePrivacy Art. 5(3), UK PECR, India DPDP Act 2023).</p>
+        <h4>Categories</h4>
+        <ul>
+          <li><strong>Strictly Necessary (Always Active):</strong> Stores your consent choice (<code>bk_consent_v1</code>, 180 days) and active session inquiry selections.</li>
+          <li><strong>Functional (Opt-In):</strong> Saves Clinical Explorer preferences.</li>
+          <li><strong>Analytics (Opt-In):</strong> Disabled by default; only enabled with explicit affirmative consent.</li>
+        </ul>
+      </div>
+    `,
+    terms: `
+      <div class="legal-doc">
+        <h2 id="legalModalTitle">Terms of Use, Medical Disclaimer &amp; Grievance Desk</h2>
+        <h4>B2B Clinical &amp; Regulatory Information</h4>
+        <p>Content on this site is intended solely for qualified healthcare professionals, hospital procurement teams, and authorized distributors. Specifications are subject to regional regulatory clearances (CE / EU MDR / ISO 13485 / CDSCO) and official Instructions for Use (IFU).</p>
+        <h4>Grievance Redressal (DPDP Act 2023 &amp; IT Rules)</h4>
+        <p>Grievance &amp; Regulatory Desk: <strong>regulatory@brandtkern-med.com</strong> &bull; Procurement Desk: <strong>procurement@brandtkern-med.com</strong>.</p>
+      </div>
+    `
+  };
+
+  function openLegalDoc(kind) {
+    if (!legalModal || !legalModalBody) return;
+    legalModalBody.innerHTML = legalDocs[kind] || legalDocs.privacy;
+    openDialog(legalModal);
+  }
+
+  const existingConsent = readConsent();
+  if (!existingConsent) {
+    if (gpcEnabled) {
+      writeConsent({ functional: false, analytics: false });
+    } else if (cookieBanner) {
+      cookieBanner.removeAttribute('hidden');
+    }
+  }
+
+  const acceptBtn = document.getElementById('cookieAcceptBtn');
+  const rejectBtn = document.getElementById('cookieRejectBtn');
+  const customizeBtn = document.getElementById('cookieCustomizeBtn');
+  const openPrefsFooter = document.getElementById('openCookiePrefsFooter');
+  const modalAcceptAllBtn = document.getElementById('modalAcceptAllBtn');
+  const modalRejectAllBtn = document.getElementById('modalRejectAllBtn');
+  const modalSavePrefsBtn = document.getElementById('modalSavePrefsBtn');
+  const cookieModalCloseBtn = document.getElementById('cookieModalCloseBtn');
+  const legalModalCloseBtn = document.getElementById('legalModalCloseBtn');
+
+  if (acceptBtn) acceptBtn.addEventListener('click', () => writeConsent({ functional: true, analytics: true }));
+  if (rejectBtn) rejectBtn.addEventListener('click', () => writeConsent({ functional: false, analytics: false }));
+  if (customizeBtn) customizeBtn.addEventListener('click', openCookiePreferences);
+  if (openPrefsFooter) openPrefsFooter.addEventListener('click', openCookiePreferences);
+
+  if (modalAcceptAllBtn) modalAcceptAllBtn.addEventListener('click', () => { writeConsent({ functional: true, analytics: true }); closeDialog(cookieModal); });
+  if (modalRejectAllBtn) modalRejectAllBtn.addEventListener('click', () => { writeConsent({ functional: false, analytics: false }); closeDialog(cookieModal); });
+  if (modalSavePrefsBtn) {
+    modalSavePrefsBtn.addEventListener('click', () => {
+      writeConsent({
+        functional: toggleFunctional ? toggleFunctional.checked : false,
+        analytics: toggleAnalytics ? toggleAnalytics.checked : false
+      });
+      closeDialog(cookieModal);
+    });
+  }
+
+  if (cookieModalCloseBtn) cookieModalCloseBtn.addEventListener('click', () => closeDialog(cookieModal));
+  if (legalModalCloseBtn) legalModalCloseBtn.addEventListener('click', () => closeDialog(legalModal));
+  if (cookieModal) cookieModal.addEventListener('click', (e) => { if (e.target === cookieModal) closeDialog(cookieModal); });
+  if (legalModal) legalModal.addEventListener('click', (e) => { if (e.target === legalModal) closeDialog(legalModal); });
+
+  document.querySelectorAll('[data-open-legal]').forEach((btn) => {
+    btn.addEventListener('click', () => openLegalDoc(btn.dataset.openLegal));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (cookieModal && !cookieModal.hasAttribute('hidden')) closeDialog(cookieModal);
+      if (legalModal && !legalModal.hasAttribute('hidden')) closeDialog(legalModal);
+    }
+  });
 })();

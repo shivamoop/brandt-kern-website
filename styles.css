@@ -20,8 +20,8 @@
   --text: #162334;
   --text-muted: #52657A;
 
-  --font-display: "Plus Jakarta Sans", "Neue Haas Grotesk Display Pro", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "DM Sans", "Neue Haas Grotesk Text Pro", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Neue Haas Grotesk Display Pro", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font-body: "Neue Haas Grotesk Text Pro", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -1659,4 +1659,199 @@ h3 {
   .footer-inner {
     grid-template-columns: 1fr;
   }
+}
+
+/* Consent Checkbox, Legal Footer Links & Cookie Banner */
+.form-consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 1.15rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.form-consent-check input {
+  margin-top: 0.22rem;
+  accent-color: var(--houston);
+  flex-shrink: 0;
+}
+
+.inline-legal-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--houston);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: inherit;
+}
+
+.footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+}
+
+.footer-legal-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-legal-btn:hover {
+  color: var(--turquoise);
+}
+
+.cookie-banner {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 250;
+  max-width: 1120px;
+  margin-inline: auto;
+  background: var(--white);
+  border: 1.5px solid var(--houston);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 1.1rem 1.35rem;
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}
+
+.cookie-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.cookie-banner-copy {
+  flex: 1 1 420px;
+}
+
+.cookie-banner-copy strong {
+  display: block;
+  font-family: var(--font-display);
+  color: var(--houston-deep);
+  margin-bottom: 0.2rem;
+  font-size: 0.96rem;
+}
+
+.cookie-banner-copy p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.cookie-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.consent-modal-dialog {
+  width: min(640px, 100%);
+}
+
+.consent-modal-desc {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 0;
+}
+
+.gpc-badge {
+  background: var(--turquoise-tint);
+  border: 1px solid var(--turquoise);
+  color: var(--houston-deep);
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.consent-categories {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 1.4rem;
+}
+
+.consent-cat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.consent-cat-row strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--houston-deep);
+}
+
+.consent-cat-row p {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.cat-always-on {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--turquoise-dark);
+  white-space: nowrap;
+}
+
+.consent-switch {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--houston);
+  flex-shrink: 0;
+}
+
+.consent-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+.legal-doc h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.legal-doc h4 {
+  font-size: 0.98rem;
+  margin: 1rem 0 0.35rem;
+  color: var(--houston);
+}
+
+.legal-doc p,
+.legal-doc li {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.legal-doc ul {
+  padding-left: 1.15rem;
+  margin: 0.35rem 0;
 }

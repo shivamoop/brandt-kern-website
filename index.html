@@ -6,9 +6,6 @@
   <title>Brandt &amp; Kern — Precision Medical Devices &amp; Clinical Robotics</title>
   <meta name="description" content="Brandt &amp; Kern is a B2B medical devices and clinical systems manufacturer delivering Novasil silicone implants, Aurasil tissue expanders, LeukoSafe leukocyte filters, and Adaptive Cybernetics neuro-rehabilitation robotics." />
   <link rel="icon" type="image/png" href="assets/logos/bk-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -773,6 +770,14 @@
               <textarea id="notes" name="notes" rows="3" placeholder="Specify required implant profiles, annual filter volumes, or clinical robotics demonstration dates..."></textarea>
             </div>
 
+            <label class="form-consent-check">
+              <input type="checkbox" id="rfqConsent" name="rfqConsent" required />
+              <span>
+                I consent to Brandt &amp; Kern processing my contact details to respond to this B2B inquiry in accordance with the
+                <button type="button" class="inline-legal-btn" data-open-legal="privacy">Privacy &amp; DPDP/GDPR Notice</button>. *
+              </span>
+            </label>
+
             <button type="submit" class="btn btn-primary btn-full">Submit Institutional Inquiry</button>
             <div class="form-feedback" id="formFeedback" role="status" aria-live="polite" hidden></div>
           </form>
@@ -814,7 +819,12 @@
     </div>
     <div class="container footer-bottom">
       <span>&copy; 2026 Brandt &amp; Kern Medical Devices. All rights reserved.</span>
-      <span>For qualified healthcare professionals &amp; institutional procurement only.</span>
+      <div class="footer-legal-links">
+        <button type="button" class="footer-legal-btn" data-open-legal="privacy">Privacy Notice</button>
+        <button type="button" class="footer-legal-btn" data-open-legal="cookies">Cookie Policy</button>
+        <button type="button" class="footer-legal-btn" id="openCookiePrefsFooter">Cookie Settings</button>
+        <button type="button" class="footer-legal-btn" data-open-legal="terms">Terms &amp; Grievance Desk</button>
+      </div>
     </div>
   </footer>
 
@@ -825,6 +835,76 @@
       <div class="modal-content" id="modalContent"></div>
     </div>
   </div>
+
+  <!-- Cookie & Privacy Preferences Modal -->
+  <div class="modal-backdrop" id="cookieModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cookieModalTitle">
+    <div class="modal-dialog consent-modal-dialog">
+      <button type="button" class="modal-close" id="cookieModalCloseBtn" aria-label="Close cookie preferences">&times;</button>
+      <div class="eyebrow"><span class="eyebrow-bar"></span><span>PRIVACY &amp; COOKIE GOVERNANCE</span></div>
+      <h2 id="cookieModalTitle">Cookie &amp; Data Consent Preferences</h2>
+      <p class="consent-modal-desc">
+        In accordance with the <strong>India DPDP Act 2023</strong>, <strong>EU/UK GDPR &amp; ePrivacy Directive</strong>, and <strong>CCPA/CPRA</strong>, Brandt &amp; Kern only activates optional browser storage after your explicit opt-in consent. You may modify or withdraw consent anytime.
+      </p>
+      <div id="gpcStatusNote" class="gpc-badge" hidden>
+        Global Privacy Control (GPC) signal detected &mdash; optional tracking categories are automatically disabled.
+      </div>
+      <div class="consent-categories">
+        <div class="consent-cat-row">
+          <div>
+            <strong>Strictly Necessary Storage</strong>
+            <p>Essential for storing your consent choice, Inquiry List state, and security protections. Always active.</p>
+          </div>
+          <span class="cat-always-on">Always Active</span>
+        </div>
+        <label class="consent-cat-row">
+          <div>
+            <strong>Functional &amp; Preference Storage</strong>
+            <p>Remembers your Clinical Explorer configuration tabs and regional procurement preferences.</p>
+          </div>
+          <input type="checkbox" id="toggleFunctional" class="consent-switch" />
+        </label>
+        <label class="consent-cat-row">
+          <div>
+            <strong>Analytics &amp; Diagnostics</strong>
+            <p>Helps evaluate anonymous device catalog interest and site reliability. Off by default.</p>
+          </div>
+          <input type="checkbox" id="toggleAnalytics" class="consent-switch" />
+        </label>
+      </div>
+      <div class="consent-modal-actions">
+        <button type="button" class="btn btn-outline" id="modalRejectAllBtn">Reject Non-Essential</button>
+        <button type="button" class="btn btn-outline" id="modalSavePrefsBtn">Save Preferences</button>
+        <button type="button" class="btn btn-primary" id="modalAcceptAllBtn">Accept All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal / Privacy / DPDP Grievance Modal -->
+  <div class="modal-backdrop" id="legalModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="modal-dialog consent-modal-dialog">
+      <button type="button" class="modal-close" id="legalModalCloseBtn" aria-label="Close legal notice">&times;</button>
+      <div id="legalModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Cookie Consent Banner -->
+  <aside class="cookie-banner" id="cookieBanner" hidden role="dialog" aria-label="Cookie and privacy consent notice">
+    <div class="cookie-banner-inner">
+      <div class="cookie-banner-copy">
+        <strong>Your Privacy &amp; Cookie Choices</strong>
+        <p>
+          We use strictly necessary browser storage to operate this B2B site securely. Optional preference or analytics storage requires your prior consent under <strong>DPDP Act 2023</strong>, <strong>GDPR / ePrivacy</strong>, and <strong>CCPA/CPRA</strong>.
+          <button type="button" class="inline-legal-btn" data-open-legal="privacy">Privacy Notice</button> &bull;
+          <button type="button" class="inline-legal-btn" data-open-legal="cookies">Cookie Policy</button>
+        </p>
+      </div>
+      <div class="cookie-banner-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="cookieRejectBtn">Reject All</button>
+        <button type="button" class="btn btn-outline btn-sm" id="cookieCustomizeBtn">Customize</button>
+        <button type="button" class="btn btn-primary btn-sm" id="cookieAcceptBtn">Accept All</button>
+      </div>
+    </div>
+  </aside>
 
   <script src="app.js"></script>
 </body>
